@@ -1,0 +1,66 @@
+project:
+  name: "Plant Disease CNN"
+  version: "1.1"
+  author: "Aryaman Jadhav"
+
+gpu:
+  use_gpu: true
+
+preprocessing:
+  image_size: [256, 256]
+  input_directory: "../data/Data_Used"
+  output_directory: "../data/Preprocessed"
+  test_input_directory: "../data/plantdoc_data/PlantDoc-Dataset/train"
+  apply_histogram_equalization: true
+  masking: true
+  split_ratio:
+    train: 0.70
+    val: 0.20
+    test: 0.10
+
+processing_chain:
+  dwt: true
+  pca: true
+  glcm: true
+  contour_tracing: true
+  kmeans_segmentation: true
+  histogram_equalization: true
+
+enhance_data:
+  train: true
+  validate: true
+  test: true
+
+enhanced_data:
+  output_directory: "../data/Enhanced_Data"
+  train_folder: "../data/Enhanced_Data/train"
+  val_folder: "../data/Enhanced_Data/val"
+  test_folder: "../data/Enhanced_Data/test"
+
+classification:
+  algorithm: "CNN"
+  epochs: 15
+  cnn_params:
+    learning_rate: 0.0003
+
+  knn_params:
+    n_neighbors: 5
+
+  svm_params:
+    kernel: "linear"
+    C: 1.0
+
+adaptive_tuning:
+  enabled: true
+  strategy: "aggressive"
+
+logging:
+  save_model: true
+  model_save_path: "../models"
+  log_metrics: true
+  log_directory: "../logs"
+
+visualization:
+  plot_training_progress: true
+  save_plots: true
+  plot_directory: "../plots"
